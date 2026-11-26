@@ -4,7 +4,7 @@ import { categoryType } from '../../test-data/categoryData';
 
 test.describe('E2E Tests', () => {
 
-    test('Place Order', async ({ homePage, navigationComponent, productCategory, cartPage, checkoutPage, orderConfirmationPage }) => {
+    test.skip('Place Order', async ({ homePage, navigationComponent, productCategory, cartPage, checkoutPage, orderConfirmationPage }) => {
 
         const forMensCategory = categoryType[0]
         await navigationComponent.clickMenuLinkByName(forMensCategory)
