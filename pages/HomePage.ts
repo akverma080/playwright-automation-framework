@@ -9,7 +9,7 @@ export class HomePage {
 
  
   async navigateToHome(): Promise<void> {
-    await this.page.goto(`${config.baseUrl}`, {
+    await this.page.goto(`${config.scentelio.baseUrl}`, {
     waitUntil: 'domcontentloaded',
     timeout: 60000
   });

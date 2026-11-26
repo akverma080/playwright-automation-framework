@@ -10,4 +10,17 @@ export const environments = {
   }
 };
 
-export const config = environments.PROD;
+export const environmentsQA = {
+  QA: {
+    baseUrl: 'https://targetqa.com/lab/playwright-install-playwright-and-run-the-example'
+  },
+  STAGE: {
+    baseUrl: 'https://scentelio.com/'
+  },
+  PROD: {
+    baseUrl: 'https://scentelio.com/'
+  }
+};
+
+
+export const config = {scentelio:environments.PROD, targetqa:environmentsQA.QA};

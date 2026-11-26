@@ -7,7 +7,7 @@ export class BasePage {
   constructor(protected page: Page) {}
 
   async navigateToLogin(): Promise<void> {
-    await this.page.goto(`${config.baseUrl}${ROUTES.LOGIN}`);
+    await this.page.goto(`${config.scentelio.baseUrl}${ROUTES.LOGIN}`);
   }
 
   
