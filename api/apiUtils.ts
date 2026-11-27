@@ -1,6 +1,16 @@
 
 import { APIRequestContext, APIResponse } from '@playwright/test';
 
+export interface userData {
+    name: string;
+    email: string;
+    role: string;
+}
+export const apiStatus = {
+    OK: 200,
+    CREATED: 201,
+}
+
 export class APIUtils {
 
     private request: APIRequestContext;
@@ -21,7 +31,7 @@ export class APIUtils {
         }
     }
 
-    async login(): Promise<void> {
+    async login(): Promise<void> {     
 
         const response = await this.request.post(
             `${this.baseURL}/api/practice/perf/login`, {
@@ -34,7 +44,7 @@ export class APIUtils {
         );
 
         if (response.ok()) {
-            const data = await response.json();
+            const data = await response.json();      
 
             this.API_TOKEN = data.token;
         } else {
@@ -44,11 +54,23 @@ export class APIUtils {
 
     // GET USER
     async getUser(id: number): Promise<APIResponse> {
-
+        await this.login()
         return await this.request.get(
             `${this.baseURL}/api/practice/users/${id}`,
             {
                 headers: this.getHeaders()
+            }
+        );
+    }
+
+    // POST USER
+    async createUser(userData: userData): Promise<APIResponse> {
+            await this.login()
+        return await this.request.post(
+            `${this.baseURL}/api/practice/users/`,
+            {
+                headers: this.getHeaders(),
+                data: userData
             }
         );
     }
