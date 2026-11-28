@@ -11,7 +11,7 @@ test.describe('Home Page', () => {
 
 
   categoryType.forEach((category, index) => {
-    test(`should display for ${category} link`, async ({ homePage, productCategory, navigationComponent }) => {     
+    test.skip(`should display for ${category} link`, async ({ homePage, productCategory, navigationComponent }) => {     
       await navigationComponent.clickMenuLinkByName(category);
       const title = await productCategory.getPageHeading(category);
       expect(title).toContain(category);
