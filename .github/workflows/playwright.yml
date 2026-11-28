@@ -36,17 +36,14 @@ jobs:
           ENV: ${{ secrets.ENV }}
           USERNAME: ${{ secrets.USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+      
 
       - name: Run Playwright tests
         run: npx playwright test
         env:
           ENV: ${{ secrets.ENV }}
           USERNAME: ${{ secrets.USERNAME }}
-          PASSWORD: ${{ secrets.PASSWORD }}
-          WrongUSERNAME: ${{ secrets.WrongUSERNAME }}
-          WrongPASSWORD: ${{ secrets.WrongPASSWORD }}
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          PASSWORD: ${{ secrets.PASSWORD }} 
           API_KEY: ${{ secrets.API_KEY }}
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
