@@ -18,6 +18,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -25,8 +26,32 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
+      - name: Verify environment variables
+        run: |
+          echo "ENV configured: $([ -n "$ENV" ] && echo YES || echo NO)"
+          echo "USERNAME configured: $([ -n "$USERNAME" ] && echo YES || echo NO)"
+          echo "PASSWORD configured: $([ -n "$PASSWORD" ] && echo YES || echo NO)"
+          echo "API_BASE_URL configured: $([ -n "$API_BASE_URL" ] && echo YES || echo NO)"
+        env:
+          ENV: ${{ secrets.ENV }}
+          USERNAME: ${{ secrets.USERNAME }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+
       - name: Run Playwright tests
         run: npx playwright test
+        env:
+          ENV: ${{ secrets.ENV }}
+          USERNAME: ${{ secrets.USERNAME }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+          WrongUSERNAME: ${{ secrets.WrongUSERNAME }}
+          WrongPASSWORD: ${{ secrets.WrongPASSWORD }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          API_KEY: ${{ secrets.API_KEY }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          VIEWER_EMAIL: ${{ secrets.VIEWER_EMAIL }}
+          VIEWER_PASSWORD: ${{ secrets.VIEWER_PASSWORD }}
 
       - name: Upload test report
         if: always()
@@ -35,3 +60,4 @@ jobs:
           name: playwright-report
           path: playwright-report/
           if-no-files-found: ignore
+```
