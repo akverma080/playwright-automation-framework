@@ -42,6 +42,7 @@ jobs:
         run: npx playwright test
         env:
           ENV: ${{ secrets.ENV }}
+          BASE_URL: ${{ secrets.BASE_URL }}
           USERNAME: ${{ secrets.USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }} 
           API_KEY: ${{ secrets.API_KEY }}
